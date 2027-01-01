@@ -34,7 +34,7 @@ CXX = g++
 all: $(BIN)/libjwstrm-2.dll \
 	$(BIN)/jw-cat $(BIN)/jw-cat1\
 	$(BIN)/jw-copy $(BIN)/jw-copy-fdstrm $(BIN)/jw-copy-cstdio $(BIN)/jw-copy-ios $(BIN)/jw-copy-fd \
-	$(BIN)/jw-strm
+	$(BIN)/jw-strm $(BIN)/jw-str
 
 JWSTRM_SRC = jwstrm-core/src/jwstrm
 JWSTRM_BULID = $(BUILD)/jwstrm
@@ -79,6 +79,9 @@ $(BIN)/jw-copy-fd: $(TESTS)/jw-copy-fd.cxx | $(BIN)
 	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 $(BIN)/jw-strm: $(TESTS)/jw-strm.cxx | $(BIN)
+	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+
+$(BIN)/jw-str: $(TESTS)/jw-str.cxx | $(BIN)
 	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 

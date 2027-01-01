@@ -18,13 +18,13 @@ int main(int argc, char *argv[]) {
         return -1;
     }
 
-    jwcxx::FileDescHandle hifs(argv[1], O_BINARY | O_RDONLY);
+    jwcxx::fildes_handle hifs(argv[1], O_BINARY | O_RDONLY);
     if (!hifs.is_open()) {
         jwstrm::eprintf("open: %s", strerror(errno));
         return errno;
     }
 
-    jwcxx::FileDescHandle hofs(argv[2], O_BINARY | O_WRONLY | O_CREAT | O_TRUNC);
+    jwcxx::fildes_handle hofs(argv[2], O_BINARY | O_WRONLY | O_CREAT | O_TRUNC);
     if (!hofs.is_open()) {
         jwstrm::eprintf("open: %s", strerror(errno));
         return errno;

@@ -29,6 +29,7 @@ static auto *cin_txt    = jwstrm_g_stdin_txtstrm_p;
 static auto *cout_txt   = jwstrm_g_stdout_txtstrm_p;
 static auto *cerr_txt   = jwstrm_g_stderr_txtstrm_p;
 
+// strm_printf
 template<typename ..._Args>
 inline int strm_printf(
     text_ostrm_iface *  osp,
@@ -56,6 +57,7 @@ inline int eprintf(
     return (cerr_of->flush()) ? -1 : res;
 }
 
+// strm_write
 inline jw_ssize_t strm_write(
     ostream_iface * osp,
     const void *    srcp,
@@ -93,7 +95,7 @@ inline jw_ssize_t strm_write(
     return (rc) ? -1L : (jw_ssize_t)_nwritten;
 }
 
-
+// strm_read
 inline jw_ssize_t strm_read(
     istream_iface * isp,
     void *          dest_p,
@@ -115,7 +117,7 @@ inline jw_ssize_t strm_read(
     return (rc) ? -1L : (jw_ssize_t)_nread;
 }
 
-
+// strm_getpos
 inline jw_off_t strm_getpos(istream_iface *isp) noexcept {
     jw_uoff_t _spos = 0UL;
     return (isp->seek_rpos(0, SEEK_CUR, &_spos))
@@ -128,7 +130,7 @@ inline jw_off_t strm_getpos(ostream_iface *osp) noexcept {
         ? -1L : (jw_off_t)_spos;
 }
 
-
+// strm_length
 inline jw_off_t strm_length(istream_iface *isp) noexcept {
     jw_off_t _saved_pos = strm_getpos(isp);
     if (_saved_pos < 0L) return -1L;
@@ -146,6 +148,7 @@ inline jw_off_t strm_length(ostream_iface *osp) noexcept {
     return strm_getpos(osp);
 }
 
+// strm_peak
 inline bool strm_peek(
     text_istrm_iface *  isp,
     jwcxx::buffer_view *out_bufv_p
@@ -155,19 +158,27 @@ inline bool strm_peek(
     const char *ptr = nullptr;
     jw_size_t len = 0UL;
     if (isp->peek(&ptr, &len)) return false;
-    out_bufv_p->bv_data     = (const jw_byte *)ptr;
-    out_bufv_p->bv_length   = len;
+    out_bufv_p->buf_data    = ptr;
+    out_bufv_p->buf_length  = len;
 
     return true;
 }
 
+inline jwcxx::buffer_view strm_peek(text_istrm_iface *isp) noexcept {
+    const char *ptr = nullptr;
+    jw_size_t len = 0UL;
+
+    return (!isp || isp->peek(&ptr, &len))
+        ? jwcxx::buffer_view() : jwcxx::buffer_view(ptr, len);
+}
+
 
 template<typename _Ty>
-struct __typeid_of;
+struct _jwstrm_typeid_getter;
 
 #define _JWSTRMCXX_REG_TYPEID(Type) \
 template<> \
-struct __typeid_of<Type> {\
+struct _jwstrm_typeid_getter<Type> {\
     static jw_typeid_t get() noexcept {\
         return _JWSTRM_TYPEID_NAME(Type);\
     }\
@@ -175,7 +186,7 @@ struct __typeid_of<Type> {\
 
 _JWSTRM_TYPE_LIST(_JWSTRMCXX_REG_TYPEID)
 
-#define jwstrm_typeid_of(Type) jwstrm::__typeid_of<Type>::get()
+#define jwstrm_typeid_of(Type) jwstrm::_jwstrm_typeid_getter<Type>::get()
 
 template<typename _Ty>
 inline _Ty *strm_cast(stream_t *sp) noexcept {
