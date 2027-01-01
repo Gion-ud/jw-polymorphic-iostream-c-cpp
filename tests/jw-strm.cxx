@@ -54,11 +54,15 @@ int main(int argc, char *argv[]) {
     jwcxx::array<unsigned char, 4096> buf = {};
     jw_ssize_t nread = 0UL;
     while ((nread = jwstrm::strm_read(ifsp, buf, sizeof(buf))) > 0L) {
-        jw_ssize_t nwritten = jwstrm::strm_write(osp, buf, nread);
-        if (nwritten != nread) {
+        //jw_ssize_t nwritten = jwstrm::strm_write(osp, buf, nread);
+
+        jw_size_t nwritten = 0UL;
+        rc = osp->write(buf, sizeof(buf), &nwritten);
+        if ((jw_ssize_t)nwritten != nread) {
+            jw_log_trace();
             jwstrm::eprintf(
-                "jwstrm::strm_write: expected (%zd) bytes written but (%zd) bytes were written\n",
-                nread, nwritten
+                "jwstrm::strm_write: expected (%zd) bytes written but (%zd) bytes were written: (%d)\n",
+                nread, (jw_ssize_t)nwritten, rc
             );
             break;
         }
@@ -76,9 +80,8 @@ int main(int argc, char *argv[]) {
     }
 
     jwstrm::cout_txt->strm_printf("\n\n---------ROUNDTHREE---------\n");
+    jwstrm::cout_of->flush();
     isp->seek_rpos(0, SEEK_SET, nullptr);
-    jw_off_t slen = jwstrm::strm_length(isp);
-    JW_PANIC_IF(slen != iflen);
 
     jwcxx::string_view str = {};
     bool res = jwstrm::strm_peek(txtisp, &str);

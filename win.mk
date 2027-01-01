@@ -1,6 +1,8 @@
 
 _CFLAGS = -O2 -Wall -Wextra -fno-strict-aliasing -fno-exceptions \
-	-DDEBUG -fPIC -DJW_NO_LOG_LOC #-DNDEBUG -g
+	-DDEBUG -fPIC #-DNDEBUG -g
+
+# -DJW_NO_LOG_LOC
 
 CFLAGS = $(_CFLAGS) -std=c11
 CXXFLAGS = $(_CFLAGS) -std=c++14 -fno-rtti
@@ -31,7 +33,8 @@ CXX = g++
 
 all: $(BIN)/libjwstrm-2.dll \
 	$(BIN)/jw-cat $(BIN)/jw-cat1\
-	$(BIN)/jw-copy $(BIN)/jw-copy-fdstrm $(BIN)/jw-copy-cstdio $(BIN)/jw-copy-ios $(BIN)/jw-copy-fd
+	$(BIN)/jw-copy $(BIN)/jw-copy-fdstrm $(BIN)/jw-copy-cstdio $(BIN)/jw-copy-ios $(BIN)/jw-copy-fd \
+	$(BIN)/jw-strm
 
 JWSTRM_SRC = jwstrm-core/src/jwstrm
 JWSTRM_BULID = $(BUILD)/jwstrm
@@ -73,6 +76,9 @@ $(BIN)/jw-copy-ios: $(TESTS)/jw-copy-ios.cxx | $(BIN)
 	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 $(BIN)/jw-copy-fd: $(TESTS)/jw-copy-fd.cxx | $(BIN)
+	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+
+$(BIN)/jw-strm: $(TESTS)/jw-strm.cxx | $(BIN)
 	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 

@@ -51,7 +51,9 @@ inline int eprintf(
     const char *    fmt,
     _Args &&...     args_rref
 ) noexcept {
-    return cerr_txt->strm_printf(fmt, std::forward<_Args>(args_rref)...);
+    if (cout_of->flush()) return -1;
+    int res = cerr_txt->strm_printf(fmt, std::forward<_Args>(args_rref)...);
+    return (cerr_of->flush()) ? -1 : res;
 }
 
 inline jw_ssize_t strm_write(
