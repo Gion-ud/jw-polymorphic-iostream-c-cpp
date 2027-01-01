@@ -1,0 +1,89 @@
+// all int values are JWSTRM_STATUS (0 for success, non zero for failure)
+// unless said otherwise
+
+interface jw_objbase_iface {
+    ~jw_objbase_iface();
+    int destroy();
+    int query_interface(
+        jw_typeid_t     type,
+        void          **out_vobj_pp
+    );
+};
+
+interface jwstrm_istream_iface_t {
+    int close();
+    int get_storage(jwstrm_streambuf_t **out_sbuf_pp);
+
+    int read(
+        void       *dest_p,
+        jw_size_t   count,
+        jw_size_t  *out_count_p
+    );
+    int read_at(
+        jw_uoff_t   uoffset,
+        void       *dest_p,
+        jw_size_t   count,
+        jw_size_t  *out_count_p
+    );
+    int seek_rpos(
+        jw_off_t    offset,
+        int         origin,
+        jw_uoff_t  *out_uoffset_p
+    );
+
+    int _fill();
+};
+
+interface jwstrm_ostream_iface_t {
+    int close();
+    int get_storage(jwstrm_streambuf_t **out_sbuf_pp);
+
+    int write(
+        const void *src_p,
+        jw_size_t   count,
+        jw_size_t  *out_count_p
+    );
+    int write_at(
+        jw_uoff_t   uoffset,
+        const void *src_p,
+        jw_size_t   count,
+        jw_size_t  *out_count_p
+    );
+    int seek_wpos(
+        jw_off_t    offset,
+        int         origin,
+        jw_uoff_t  *out_uoffset_p
+    );
+    int truncate(
+        jw_size_t   length,
+        jw_size_t  *out_length_p
+    );
+
+    int flush();
+    int sync();
+};
+
+interface jwstrm_text_istrm_iface_t {
+    int peek(
+        const char    **out_rembuf_pp,
+        jw_size_t      *out_remlen_p
+    );
+    int readln(
+        char       *dest_p,
+        jw_size_t   dest_len,
+        int         delim_ch,
+        jw_size_t  *out_count_p
+    );
+
+    // getline returns bytes read, or -JWSTRM_STATUS values on failure
+    int getline(
+        jwstrm_jwcxx_buffer_t  *dest_bufp,
+        int                     delim_ch
+    );
+};
+
+// strm_printf, _strm_vprintf return value follows printf convention
+interface jwstrm_text_ostrm_iface_t {
+    int strm_printf(const char *fmt, ...);
+    int _strm_vprintf(const char *fmt, va_list args);
+};
