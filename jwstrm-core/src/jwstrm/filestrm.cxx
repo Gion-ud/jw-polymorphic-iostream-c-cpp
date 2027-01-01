@@ -38,7 +38,7 @@ struct CInputFileStreamImpl :
     }
 
     ~CInputFileStreamImpl() noexcept override {
-        if (m_fd != JW_INVAL_FILENO)
+        if (m_fd != JW_INVAL_FILENO) {}
             jw_close_file(m_fd);
 
         jw_array_free(m_bufp, m_bufsz);
@@ -73,11 +73,14 @@ struct CInputFileStreamImpl :
 
     // IInputStream
     int close() noexcept override {
+        int rc = JWSTRM_OK;
         if (m_fd != JW_INVAL_FILENO) {
-            jw_close_file(m_fd);
+            if (jw_close_file(m_fd))
+                rc = JWSTRM_EIO;
+
             m_fd = JW_INVAL_FILENO;
         }
-        return JWSTRM_OK;
+        return rc;
     }
 
     int get_storage(streambuf **out_storage_pp) noexcept override {
@@ -157,7 +160,7 @@ struct CInputFileStreamImpl :
         return 0;
     }
 
-    // ITextStream
+    // ITextInputStream
     int peek(
         const char    **out_rembuf_pp,
         jw_size_t      *out_remlen_p
@@ -335,13 +338,16 @@ struct COutputFileStreamImpl :
         return 0;
     }
 
-    // IInputStream
+    // IOutputStream
     int close() noexcept override {
+        int rc = JWSTRM_OK;
         if (m_fd != JW_INVAL_FILENO) {
-            jw_close_file(m_fd);
+            if (this->flush() || jw_close_file(m_fd))
+                rc = JWSTRM_EIO;
+
             m_fd = JW_INVAL_FILENO;
         }
-        return JWSTRM_OK;
+        return rc;
     }
 
     int get_storage(streambuf **out_storage_pp) noexcept override {
@@ -360,7 +366,7 @@ struct COutputFileStreamImpl :
         m_buflen = 0UL;
     }
 
-    // IOutputStream,
+    // IOutputStream
     int write(
         const void *src_p,
         jw_size_t   count,
