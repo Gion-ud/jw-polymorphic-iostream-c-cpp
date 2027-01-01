@@ -17,11 +17,11 @@ CXX_INCLUDE = -IC:/John_Wood/DevTools/etl/etl-20.49.0/include
 
 
 SRC = src
-BUILD = build
+BUILD = build-win32
 TESTS = tests
-BIN = bin
-LIB = lib
-LDLIB = -Ljwcxx/lib-win32 -Llib
+BIN = bin-win32
+LIB = lib-win32
+LDLIB = -Ljwcxx/lib-win32 -Llib-win32
 LD_C_LIBS = -lmman -lz -ljwcxx
 LD_CXX_LIBS = -lgcc -lgcc_s -lstdc++ -lfmt
 
