@@ -38,7 +38,7 @@ struct CInputFileStreamImpl :
     }
 
     ~CInputFileStreamImpl() noexcept override {
-        if (m_fd != JW_INVAL_FILENO) {}
+        if (m_fd != JW_INVAL_FILENO)
             jw_close_file(m_fd);
 
         jw_array_free(m_bufp, m_bufsz);
