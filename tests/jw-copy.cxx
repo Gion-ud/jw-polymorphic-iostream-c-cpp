@@ -21,6 +21,7 @@ int main(int argc, char *argv[]) {
         return -1;
     }
 
+    jw_log_info("");
     jwstrm::stream_handle hifstrm, hofstrm;
     int rc = jwstrm_open_ifstream(argv[1], O_BINARY | O_RDONLY, &hifstrm);
     if (rc) {
@@ -28,6 +29,7 @@ int main(int argc, char *argv[]) {
         return -1;
     }
 
+    jw_log_info("");
     rc = jwstrm_open_ofstream(argv[2], O_BINARY | O_RDWR | O_CREAT | O_TRUNC, &hofstrm);
     if (rc) {
         jwstrm::eprintf("jwstrm_open_ifstream failed: (%d)\n", rc);
