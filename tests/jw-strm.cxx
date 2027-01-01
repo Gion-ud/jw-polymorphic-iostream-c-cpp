@@ -57,7 +57,7 @@ int main(int argc, char *argv[]) {
         //jw_ssize_t nwritten = jwstrm::strm_write(osp, buf, nread);
 
         jw_size_t nwritten = 0UL;
-        rc = osp->write(buf, sizeof(buf), &nwritten);
+        rc = osp->write(buf, nread, &nwritten);
         if ((jw_ssize_t)nwritten != nread) {
             jw_log_trace();
             jwstrm::eprintf(
@@ -86,6 +86,9 @@ int main(int argc, char *argv[]) {
     jwcxx::string_view str = {};
     bool res = jwstrm::strm_peek(txtisp, &str);
     JW_PANIC_IF(!res);
+
+    JW_PANIC_IF(iflen != jwstrm::strm_length(osp));
+    JW_PANIC_IF(iflen != jwstrm::strm_length(isp));
 
     jwstrm::printf("%.*s", (int)str.length(), str.data());
 

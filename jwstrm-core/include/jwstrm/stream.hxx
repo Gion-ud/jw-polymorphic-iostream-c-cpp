@@ -143,16 +143,7 @@ inline jw_off_t strm_length(istream_iface *isp) noexcept {
 }
 
 inline jw_off_t strm_length(ostream_iface *osp) noexcept {
-    jw_off_t _saved_pos = strm_getpos(osp);
-    if (_saved_pos < 0L) return -1L;
-
-    jw_uoff_t _len = 0UL;
-    jw_uoff_t _saved_pos1 = 0UL;
-    return (
-        osp->seek_wpos(0, SEEK_END, &_len) ||
-        osp->seek_wpos(_saved_pos, SEEK_SET, &_saved_pos1) ||
-        _saved_pos1 != (jw_uoff_t)_saved_pos
-    ) ? -1L : _len;
+    return strm_getpos(osp);
 }
 
 inline bool strm_peek(
