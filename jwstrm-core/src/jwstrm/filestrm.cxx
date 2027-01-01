@@ -7,7 +7,7 @@
 
 namespace jwstrm {
 
-struct CInputFileStreamImpl : 
+struct CInputFileStreamImpl final : 
     public IObjectBase,
     public IInputStream,
     public ITextInputStream
@@ -37,7 +37,7 @@ struct CInputFileStreamImpl :
         m_bufsz = BUFSIZE;
     }
 
-    ~CInputFileStreamImpl() noexcept override {
+    ~CInputFileStreamImpl() noexcept {
         if (m_fd != JW_INVAL_FILENO)
             jw_close_file(m_fd);
 
@@ -46,7 +46,7 @@ struct CInputFileStreamImpl :
 
     // IObjectBase
     int destroy() noexcept override {
-        ::delete this;
+        ::delete static_cast<CInputFileStreamImpl*>(this);
         return JWSTRM_OK;
     }
 
@@ -272,7 +272,7 @@ struct CInputFileStreamImpl :
     }
 };
 
-struct COutputFileStreamImpl :
+struct COutputFileStreamImpl final :
     public IObjectBase,
     public IOutputStream,
     public ITextOutputStream
@@ -302,7 +302,7 @@ struct COutputFileStreamImpl :
         m_bufsz = BUFSIZE;
     }
 
-    ~COutputFileStreamImpl() noexcept override {
+    ~COutputFileStreamImpl() noexcept {
         this->flush();
         this->sync();
         if (m_fd != JW_INVAL_FILENO)
@@ -313,7 +313,7 @@ struct COutputFileStreamImpl :
   
     // IObjectBase
     int destroy() noexcept override {
-        ::delete this;
+        ::delete static_cast<COutputFileStreamImpl*>(this);
         return JWSTRM_OK;
     }
 

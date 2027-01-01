@@ -11,7 +11,7 @@ JW_DECL_INTERFACE(IBASE) {
 
 namespace jwstrm {
 
-struct CStreamImpl :
+struct CStreamImpl final :
     public IObjectBase,
     public IInputStream,
     public IOutputStream,
@@ -32,7 +32,7 @@ struct CStreamImpl :
 
     // IObjbase
     int destroy() noexcept override {
-        ::delete this;
+        ::delete static_cast<CStreamImpl*>(this);
         return JWSTRM_OK;
     }
     

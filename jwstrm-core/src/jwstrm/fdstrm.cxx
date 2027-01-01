@@ -7,7 +7,7 @@
 
 namespace jwstrm {
 
-struct CFileDescStreamImpl :
+struct CFileDescStreamImpl final:
     public IObjectBase,
     public IInputStream,
     public IOutputStream
@@ -25,7 +25,7 @@ public:
     CFileDescStreamImpl(jw_file_desc_t fd) noexcept :
         m_fd(fd), m_is_fd_owned(false) {}
 
-    ~CFileDescStreamImpl() noexcept override { 
+    ~CFileDescStreamImpl() noexcept { 
         if (m_fd == JW_INVAL_FILENO) return;
         this->flush();
         this->sync();
@@ -35,7 +35,7 @@ public:
 
     // IObjectBase
     int destroy() noexcept override {
-        ::delete this;
+        ::delete static_cast<CFileDescStreamImpl*>(this);
         return JWSTRM_OK;
     }
 

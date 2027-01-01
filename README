@@ -2,7 +2,6 @@
 // unless said otherwise
 
 interface jw_objbase_iface {
-    ~jw_objbase_iface();
     int destroy();
     int query_interface(
         jw_typeid_t     type,
