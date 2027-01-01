@@ -114,6 +114,60 @@ inline jw_ssize_t strm_read(
 }
 
 
+inline jw_off_t strm_getpos(istream_iface *isp) noexcept {
+    jw_uoff_t _spos = 0UL;
+    return (isp->seek_rpos(0, SEEK_CUR, &_spos))
+        ? -1L : (jw_off_t)_spos;
+}
+
+inline jw_off_t strm_getpos(ostream_iface *osp) noexcept {
+    jw_uoff_t _spos = 0UL;
+    return (osp->seek_wpos(0, SEEK_CUR, &_spos))
+        ? -1L : (jw_off_t)_spos;
+}
+
+
+inline jw_off_t strm_length(istream_iface *isp) noexcept {
+    jw_off_t _saved_pos = strm_getpos(isp);
+    if (_saved_pos < 0L) return -1L;
+
+    jw_uoff_t _len = 0UL;
+    jw_uoff_t _saved_pos1 = 0UL;
+    return (
+        isp->seek_rpos(0, SEEK_END, &_len) ||
+        isp->seek_rpos(_saved_pos, SEEK_SET, &_saved_pos1) ||
+        _saved_pos1 != (jw_uoff_t)_saved_pos
+    ) ? -1L : _len;
+}
+
+inline jw_off_t strm_length(ostream_iface *osp) noexcept {
+    jw_off_t _saved_pos = strm_getpos(osp);
+    if (_saved_pos < 0L) return -1L;
+
+    jw_uoff_t _len = 0UL;
+    jw_uoff_t _saved_pos1 = 0UL;
+    return (
+        osp->seek_wpos(0, SEEK_END, &_len) ||
+        osp->seek_wpos(_saved_pos, SEEK_SET, &_saved_pos1) ||
+        _saved_pos1 != (jw_uoff_t)_saved_pos
+    ) ? -1L : _len;
+}
+
+inline bool strm_peek(
+    text_istrm_iface *  isp,
+    jwcxx::buffer_view *out_bufv_p
+) noexcept {
+    if (!isp || !out_bufv_p) return false;
+
+    const char *ptr = nullptr;
+    jw_size_t len = 0UL;
+    if (isp->peek(&ptr, &len)) return false;
+    out_bufv_p->bv_data     = (const jw_byte *)ptr;
+    out_bufv_p->bv_length   = len;
+
+    return true;
+}
+
 
 template<typename _Ty>
 struct __typeid_of;

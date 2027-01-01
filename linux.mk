@@ -23,7 +23,7 @@ BUILD = build
 TESTS = tests
 BIN = bin
 LIB = lib
-LDLIB = -Ljwcxx/dll -Lbin
+LDLIB = -Ljwcxx/lib -Llib
 LD_C_LIBS = -lz -ljwcxx
 LD_CXX_LIBS = -lgcc -lgcc_s -lstdc++ -lfmt
 
@@ -31,9 +31,11 @@ LD_CXX_LIBS = -lgcc -lgcc_s -lstdc++ -lfmt
 CC = gcc
 CXX = g++
 
-all: $(BIN)/libjwstrm-2.so \
-	$(BIN)/jw-cat $(BIN)/jw-cat1\
-	$(BIN)/jw-copy $(BIN)/jw-copy-fdstrm $(BIN)/jw-copy-cstdio $(BIN)/jw-copy-ios $(BIN)/jw-copy-fd
+all: $(LIB)/libjwstrm.so \
+	$(LIB)/libjwstrm.so \
+	$(BIN)/jw-cat $(BIN)/jw-cat1 \
+	$(BIN)/jw-copy $(BIN)/jw-copy-fdstrm $(BIN)/jw-copy-cstdio $(BIN)/jw-copy-ios $(BIN)/jw-copy-fd \
+	$(BIN)/jw-strm
 
 JWSTRM_SRC = jwstrm-core/src/jwstrm
 JWSTRM_BULID = $(BUILD)/jwstrm
@@ -47,43 +49,43 @@ $(JWSTRM_BULID)/%.o: $(JWSTRM_SRC)/%.cxx | $(JWSTRM_BULID)
 		-fvisibility-inlines-hidden \
 		-DJW_BUILD_DLL
 
-#	-DJWSTRM_PURE_INTERFACE
+# export LD_LIBRARY_PATH=$(pwd)/bin:$LD_LIBRARY_PATH
 
-$(BIN)/libjwstrm-2.so: $(JWSTRM_OBJS) | $(BIN)
-	$(CXX) -shared $^ -o $@ $(LDFLAGS) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS)
-	ln $(BIN)/libjwstrm-2.so $(BIN)/libjwstrm.so
+$(LIB)/libjwstrm.so: $(JWSTRM_OBJS) | $(LIB)
+	$(CXX) -shared $^ -o $@.2 $(LDFLAGS) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS)
+	ln -sf libjwstrm.so.2 $@
+	nm -D --defined-only $(LIB)/libjwstrm.so.2 > $(LIB)/libjwstrm.so.exports.txt
 
 exports:
-	nm -D --defined-only $(BIN)/libjwstrm-2.so > $(LIB)/libjwstrm-2.so.exports.txt
+	nm -D --defined-only $(LIB)/libjwstrm.so > $(LIB)/libjwstrm.so.exports.txt
 
 $(JWSTRM_BULID):
 	mkdir -p $@
 
-LDFLAGS += -Wl,-rpath,'$$ORIGIN/bin'
-LDFLAGS += -Wl,-rpath,'$$ORIGIN/jwcxx/dll'
-
-
 $(BIN)/jw-cat: $(TESTS)/jw-cat.cxx | $(BIN)
-	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm 
+	$(CXX) -o $@ $< $(CXXFLAGS) $(LDFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm 
 
 $(BIN)/jw-copy: $(TESTS)/jw-copy.cxx | $(BIN)
-	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+	$(CXX) -o $@ $< $(CXXFLAGS) $(LDFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+
+$(BIN)/jw-strm: $(TESTS)/jw-strm.cxx | $(BIN)
+	$(CXX) -o $@ $< $(CXXFLAGS) $(LDFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 $(BIN)/jw-copy-fdstrm: $(TESTS)/jw-copy-fdstrm.cxx | $(BIN)
-	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+	$(CXX) -o $@ $< $(CXXFLAGS) $(LDFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 $(BIN)/jw-copy-cstdio: $(TESTS)/jw-copy-cstdio.cxx | $(BIN)
-	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+	$(CXX) -o $@ $< $(CXXFLAGS) $(LDFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 $(BIN)/jw-copy-ios: $(TESTS)/jw-copy-ios.cxx | $(BIN)
-	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+	$(CXX) -o $@ $< $(CXXFLAGS) $(LDFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 $(BIN)/jw-copy-fd: $(TESTS)/jw-copy-fd.cxx | $(BIN)
-	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+	$(CXX) -o $@ $< $(CXXFLAGS) $(LDFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 
 $(BIN)/jw-cat1: $(TESTS)/jw-cat.c | $(BIN)
-	$(CC) -o $@ $< $(CFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+	$(CC) -o $@ $< $(CFLAGS) $(LDFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
 
 
 clean:
