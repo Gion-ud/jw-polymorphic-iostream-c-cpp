@@ -31,6 +31,7 @@ typedef JW_INTERFACE jwstrm_istream_iface_t jwstrm_istream_iface_t;
 typedef JW_INTERFACE jwstrm_ostream_iface_t jwstrm_ostream_iface_t;
 typedef JW_INTERFACE jwstrm_text_istrm_iface_t jwstrm_text_istrm_iface_t;
 typedef JW_INTERFACE jwstrm_text_ostrm_iface_t jwstrm_text_ostrm_iface_t;
+typedef JW_INTERFACE jwstrm_c_getline_iface_t jwstrm_c_getline_iface_t;
 
 #ifdef __cplusplus
 extern "C++" {
@@ -48,6 +49,7 @@ namespace jwstrm {
     typedef JW_INTERFACE jwstrm_ostream_iface_t IOutputStream;
     typedef JW_INTERFACE jwstrm_text_istrm_iface_t ITextInputStream;
     typedef JW_INTERFACE jwstrm_text_ostrm_iface_t ITextOutputStream;
+    typedef JW_INTERFACE jwstrm_c_getline_iface_t ITextCGetline;
 }
 }
 #endif
@@ -59,7 +61,8 @@ namespace jwstrm {
     _ACTION(IInputStream)       \
     _ACTION(IOutputStream)      \
     _ACTION(ITextInputStream)   \
-    _ACTION(ITextOutputStream)
+    _ACTION(ITextOutputStream)  \
+    _ACTION(ITextCGetline)
 
 #define _JWSTRM_DECL_TYPEID_VAR(Type) \
     JW_EXPORT JW_EXTERN const jw_typeid_t _JWSTRM_TYPEID_NAME(Type);
@@ -147,36 +150,17 @@ JW_DECL_INTERFACE(jwstrm_text_istrm_iface_t) {
     )
 };
 
+JW_DECL_INTERFACE(jwstrm_c_getline_iface_t) {
+    JW_IFACE_METHOD(getline, int,
+        jw_dynbuf_t    *dest_bufp,
+        int             delim_ch
+    )
+};
+
 JW_DECL_INTERFACE(jwstrm_text_ostrm_iface_t) {
     JW_IFACE_METHOD(strm_printf, int, const char *fmt, ...)
     JW_IFACE_METHOD(_strm_vprintf, int, const char *fmt, va_list args)
 };
-
-#ifdef __cplusplus
-#define _JWSTRM_INVOKE(strm_p, method, ...) (strm_p)->method(strm_p,## __VA_ARGS__)
-#else
-#define _JWSTRM_INVOKE(strm_p, method, ...) (strm_p)->vtbl_p->method(strm_p,## __VA_ARGS__)
-#endif
-
-
-#define jwstrm_close(strm_p, ...) _JWSTRM_INVOKE(strm_p, close,## __VA_ARGS__)
-#define jwstrm_get_storage(strm_p, ...) _JWSTRM_INVOKE(strm_p, get_storage,## __VA_ARGS__)
-#define jwstrm_read(strm_p, ...) _JWSTRM_INVOKE(strm_p, read,## __VA_ARGS__)
-#define jwstrm_read_at(strm_p, ...) _JWSTRM_INVOKE(strm_p, read_at,## __VA_ARGS__)
-#define jwstrm_seek_rpos(strm_p, ...) _JWSTRM_INVOKE(strm_p, seek_rpos,## __VA_ARGS__)
-#define jwstrm_fill(strm_p, ...) _JWSTRM_INVOKE(strm_p, _fill,## __VA_ARGS__)
-#define jwstrm_write(strm_p, ...) _JWSTRM_INVOKE(strm_p, write,## __VA_ARGS__)
-#define jwstrm_write_at(strm_p, ...) _JWSTRM_INVOKE(strm_p, write_at,## __VA_ARGS__)
-#define jwstrm_seek_wpos(strm_p, ...) _JWSTRM_INVOKE(strm_p, seek_wpos,## __VA_ARGS__)
-#define jwstrm_truncate(strm_p, ...) _JWSTRM_INVOKE(strm_p, truncate,## __VA_ARGS__)
-#define jwstrm_flush(strm_p, ...) _JWSTRM_INVOKE(strm_p, flush,## __VA_ARGS__)
-#define jwstrm_sync(strm_p, ...) _JWSTRM_INVOKE(strm_p, sync,## __VA_ARGS__)
-#define jwstrm_peek(strm_p, ...) _JWSTRM_INVOKE(strm_p, peek,## __VA_ARGS__)
-#define jwstrm_readln(strm_p, ...) _JWSTRM_INVOKE(strm_p, readln,## __VA_ARGS__)
-#define jwstrm_getline(strm_p, ...) _JWSTRM_INVOKE(strm_p, getline,## __VA_ARGS__)
-#define jwstrm_strm_printf(strm_p, ...) _JWSTRM_INVOKE(strm_p, strm_printf,## __VA_ARGS__)
-#define jwstrm_strm_vprintf(strm_p, ...) _JWSTRM_INVOKE(strm_p, _strm_vprintf,## __VA_ARGS__)
-
 
 #ifdef __cplusplus
 }

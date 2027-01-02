@@ -1,5 +1,6 @@
 #include <jwstrm/stream.hxx>
 #include <jwcxx/string.hxx>
+#include <fmt/fmt-c.h>
 
 int main() {    
     jwcxx::string s = "";

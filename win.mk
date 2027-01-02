@@ -24,7 +24,7 @@ TESTS = tests
 BIN = bin-win32
 LIB = lib-win32
 LDLIB = -Ljwcxx/lib-win32 -Llib-win32
-LD_C_LIBS = -lmman -lz -ljwcxx
+LD_C_LIBS = -lmman -lz -ljwcxx -lfmt-c
 LD_CXX_LIBS = -lgcc -lgcc_s -lstdc++ -lfmt
 
 
@@ -34,7 +34,7 @@ CXX = g++
 all: $(BIN)/libjwstrm-2.dll \
 	$(BIN)/jw-cat $(BIN)/jw-cat1\
 	$(BIN)/jw-copy $(BIN)/jw-copy-fdstrm $(BIN)/jw-copy-cstdio $(BIN)/jw-copy-ios $(BIN)/jw-copy-fd \
-	$(BIN)/jw-strm $(BIN)/jw-str
+	$(BIN)/jw-strm $(BIN)/jw-str $(BIN)/jw-fmtc
 
 JWSTRM_SRC = jwstrm-core/src/jwstrm
 JWSTRM_BULID = $(BUILD)/jwstrm
@@ -62,6 +62,10 @@ $(JWSTRM_BULID):
 
 $(BIN)/jw-cat: $(TESTS)/jw-cat.cxx | $(BIN)
 	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+
+$(BIN)/jw-fmtc: $(TESTS)/jw-fmt.c $(TESTS)/jw_fmtbuf.c | $(BIN)
+	$(CC) -o $@ $^ $(CFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm
+
 
 $(BIN)/jw-copy: $(TESTS)/jw-copy.cxx | $(BIN)
 	$(CXX) -o $@ $< $(CXXFLAGS) $(INCLUDE) $(LDLIB) $(LD_C_LIBS) $(LD_CXX_LIBS) -ljwstrm

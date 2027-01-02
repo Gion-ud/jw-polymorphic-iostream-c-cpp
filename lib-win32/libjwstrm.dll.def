@@ -2,53 +2,54 @@ EXPORTS
     JWSTRM_TYPEID_IInputStream @1 DATA
     JWSTRM_TYPEID_IObjectBase @2 DATA
     JWSTRM_TYPEID_IOutputStream @3 DATA
-    JWSTRM_TYPEID_ITextInputStream @4 DATA
-    JWSTRM_TYPEID_ITextOutputStream @5 DATA
-    _ZN6jwstrm13dyn_streambuf11wrbuf_truncEy @6
-    _ZN6jwstrm13dyn_streambufC1EPKcy @7
-    _ZN6jwstrm13dyn_streambufC1Ev @8
-    _ZN6jwstrm13dyn_streambufC2EPKcy @9
-    _ZN6jwstrm13dyn_streambufC2Ev @10
-    _ZN6jwstrm13dyn_streambufD0Ev @11
-    _ZN6jwstrm13dyn_streambufD1Ev @12
-    _ZN6jwstrm13dyn_streambufD2Ev @13
-    _ZN6jwstrm14mmap_streambuf11wrbuf_truncEy @14
-    _ZN6jwstrm14mmap_streambufC1Eyiii @15
-    _ZN6jwstrm14mmap_streambufC2Eyiii @16
-    _ZN6jwstrm14mmap_streambufD0Ev @17
-    _ZN6jwstrm14mmap_streambufD1Ev @18
-    _ZN6jwstrm14mmap_streambufD2Ev @19
-    _ZN6jwstrm15fixed_streambuf11wrbuf_truncEy @20
-    _ZN6jwstrm15fixed_streambufC1EPKcy @21
-    _ZN6jwstrm15fixed_streambufC1EPcy @22
-    _ZN6jwstrm15fixed_streambufC1Ev @23
-    _ZN6jwstrm15fixed_streambufC2EPKcy @24
-    _ZN6jwstrm15fixed_streambufC2EPcy @25
-    _ZN6jwstrm15fixed_streambufC2Ev @26
-    _ZN6jwstrm15fixed_streambufD0Ev @27
-    _ZN6jwstrm15fixed_streambufD1Ev @28
-    _ZN6jwstrm15fixed_streambufD2Ev @29
-    _ZTVN5jwcxx9type_infoE @30 DATA
-    _ZTVN6jwstrm13dyn_streambufE @31 DATA
-    _ZTVN6jwstrm14mmap_streambufE @32 DATA
-    _ZTVN6jwstrm15fixed_streambufE @33 DATA
-    jwstrm_create_dynstrmbuf @34
-    jwstrm_create_mmap_strmbuf @35
-    jwstrm_create_stream @36
-    jwstrm_create_strmbuf @37
-    jwstrm_destroy_strmbuf @38
-    jwstrm_g_stderr_fdstrm_p @39 DATA
-    jwstrm_g_stderr_ofstrm_p @40 DATA
-    jwstrm_g_stderr_txtstrm_p @41 DATA
-    jwstrm_g_stdin_fdstrm_p @42 DATA
-    jwstrm_g_stdin_ifstrm_p @43 DATA
-    jwstrm_g_stdin_txtstrm_p @44 DATA
-    jwstrm_g_stdout_fdstrm_p @45 DATA
-    jwstrm_g_stdout_ofstrm_p @46 DATA
-    jwstrm_g_stdout_txtstrm_p @47 DATA
-    jwstrm_open_fdstrm @48
-    jwstrm_open_fdstrm_onfd @49
-    jwstrm_open_ifstream @50
-    jwstrm_open_ifstream_fd @51
-    jwstrm_open_ofstream @52
-    jwstrm_open_ofstream_fd @53
+    JWSTRM_TYPEID_ITextCGetline @4 DATA
+    JWSTRM_TYPEID_ITextInputStream @5 DATA
+    JWSTRM_TYPEID_ITextOutputStream @6 DATA
+    _ZN6jwstrm13dyn_streambuf11wrbuf_truncEy @7
+    _ZN6jwstrm13dyn_streambufC1EPKcy @8
+    _ZN6jwstrm13dyn_streambufC1Ev @9
+    _ZN6jwstrm13dyn_streambufC2EPKcy @10
+    _ZN6jwstrm13dyn_streambufC2Ev @11
+    _ZN6jwstrm13dyn_streambufD0Ev @12
+    _ZN6jwstrm13dyn_streambufD1Ev @13
+    _ZN6jwstrm13dyn_streambufD2Ev @14
+    _ZN6jwstrm14mmap_streambuf11wrbuf_truncEy @15
+    _ZN6jwstrm14mmap_streambufC1Eyiii @16
+    _ZN6jwstrm14mmap_streambufC2Eyiii @17
+    _ZN6jwstrm14mmap_streambufD0Ev @18
+    _ZN6jwstrm14mmap_streambufD1Ev @19
+    _ZN6jwstrm14mmap_streambufD2Ev @20
+    _ZN6jwstrm15fixed_streambuf11wrbuf_truncEy @21
+    _ZN6jwstrm15fixed_streambufC1EPKcy @22
+    _ZN6jwstrm15fixed_streambufC1EPcy @23
+    _ZN6jwstrm15fixed_streambufC1Ev @24
+    _ZN6jwstrm15fixed_streambufC2EPKcy @25
+    _ZN6jwstrm15fixed_streambufC2EPcy @26
+    _ZN6jwstrm15fixed_streambufC2Ev @27
+    _ZN6jwstrm15fixed_streambufD0Ev @28
+    _ZN6jwstrm15fixed_streambufD1Ev @29
+    _ZN6jwstrm15fixed_streambufD2Ev @30
+    _ZTVN5jwcxx9type_infoE @31 DATA
+    _ZTVN6jwstrm13dyn_streambufE @32 DATA
+    _ZTVN6jwstrm14mmap_streambufE @33 DATA
+    _ZTVN6jwstrm15fixed_streambufE @34 DATA
+    jwstrm_create_dynstrmbuf @35
+    jwstrm_create_mmap_strmbuf @36
+    jwstrm_create_stream @37
+    jwstrm_create_strmbuf @38
+    jwstrm_destroy_strmbuf @39
+    jwstrm_g_stderr_fdstrm_p @40 DATA
+    jwstrm_g_stderr_ofstrm_p @41 DATA
+    jwstrm_g_stderr_txtstrm_p @42 DATA
+    jwstrm_g_stdin_fdstrm_p @43 DATA
+    jwstrm_g_stdin_ifstrm_p @44 DATA
+    jwstrm_g_stdin_txtstrm_p @45 DATA
+    jwstrm_g_stdout_fdstrm_p @46 DATA
+    jwstrm_g_stdout_ofstrm_p @47 DATA
+    jwstrm_g_stdout_txtstrm_p @48 DATA
+    jwstrm_open_fdstrm @49
+    jwstrm_open_fdstrm_onfd @50
+    jwstrm_open_ifstream @51
+    jwstrm_open_ifstream_fd @52
+    jwstrm_open_ofstream @53
+    jwstrm_open_ofstream_fd @54

@@ -51,3 +51,38 @@ JW_EXPORT int jwstrm_get_strmbuf_view(
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+#define _JWSTRM_INVOKE(strm_p, method, ...) (strm_p)->method(strm_p,## __VA_ARGS__)
+#else
+#define _JWSTRM_INVOKE(strm_p, method, ...) (strm_p)->vtbl_p->method(strm_p,## __VA_ARGS__)
+#endif
+
+
+#define jwstrm_close(strm_p, ...) _JWSTRM_INVOKE(strm_p, close,## __VA_ARGS__)
+#define jwstrm_get_storage(strm_p, ...) _JWSTRM_INVOKE(strm_p, get_storage,## __VA_ARGS__)
+#define jwstrm_read(strm_p, ...) _JWSTRM_INVOKE(strm_p, read,## __VA_ARGS__)
+#define jwstrm_read_at(strm_p, ...) _JWSTRM_INVOKE(strm_p, read_at,## __VA_ARGS__)
+#define jwstrm_seek_rpos(strm_p, ...) _JWSTRM_INVOKE(strm_p, seek_rpos,## __VA_ARGS__)
+#define jwstrm_fill(strm_p, ...) _JWSTRM_INVOKE(strm_p, _fill,## __VA_ARGS__)
+#define jwstrm_write(strm_p, ...) _JWSTRM_INVOKE(strm_p, write,## __VA_ARGS__)
+#define jwstrm_write_at(strm_p, ...) _JWSTRM_INVOKE(strm_p, write_at,## __VA_ARGS__)
+#define jwstrm_seek_wpos(strm_p, ...) _JWSTRM_INVOKE(strm_p, seek_wpos,## __VA_ARGS__)
+#define jwstrm_truncate(strm_p, ...) _JWSTRM_INVOKE(strm_p, truncate,## __VA_ARGS__)
+#define jwstrm_flush(strm_p, ...) _JWSTRM_INVOKE(strm_p, flush,## __VA_ARGS__)
+#define jwstrm_sync(strm_p, ...) _JWSTRM_INVOKE(strm_p, sync,## __VA_ARGS__)
+#define jwstrm_peek(strm_p, ...) _JWSTRM_INVOKE(strm_p, peek,## __VA_ARGS__)
+#define jwstrm_readln(strm_p, ...) _JWSTRM_INVOKE(strm_p, readln,## __VA_ARGS__)
+#define jwstrm_getline(strm_p, ...) _JWSTRM_INVOKE(strm_p, getline,## __VA_ARGS__)
+#define jwstrm_strm_printf(strm_p, ...) _JWSTRM_INVOKE(strm_p, strm_printf,## __VA_ARGS__)
+#define jwstrm_strm_vprintf(strm_p, ...) _JWSTRM_INVOKE(strm_p, _strm_vprintf,## __VA_ARGS__)
+
+#ifndef __cplusplus
+#define jwstrm_strm_cast(strm_p, iid, Type) \
+({\
+    Type *__vobjp = nullptr;\
+    int __rc = (strm_p)->vtbl_p->query_interface(strm_p, iid, (void**)&__vobjp);\
+    if (__rc) __vobjp = nullptr;\
+    __vobjp;\
+})
+#endif

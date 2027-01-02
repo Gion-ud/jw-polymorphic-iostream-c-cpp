@@ -16,7 +16,8 @@ struct CStreamImpl final :
     public IInputStream,
     public IOutputStream,
     public ITextInputStream,
-    public ITextOutputStream
+    public ITextOutputStream,
+    public ITextCGetline
 {
     streambuf  *m_sbufp = nullptr;
 
@@ -26,6 +27,7 @@ struct CStreamImpl final :
         IOutputStream(),
         ITextInputStream(),
         ITextOutputStream(),
+        ITextCGetline(),
         m_sbufp(sbufp) {}
 
     ~CStreamImpl() = default;
@@ -56,6 +58,9 @@ struct CStreamImpl final :
 
         else if (type == _JWSTRM_TYPEID_NAME(ITextOutputStream))
             *out_vobj_pp = static_cast<ITextOutputStream*>(this);
+
+        else if (type == _JWSTRM_TYPEID_NAME(ITextCGetline))
+            *out_vobj_pp = static_cast<ITextCGetline*>(this);
 
         else
             return JWSTRM_ENOTSUP;
@@ -186,6 +191,14 @@ struct CStreamImpl final :
         int ret = this->_strm_vprintf(fmt, args);
         va_end(args);
         return ret;
+    }
+
+    // ITextCGetline
+    int getline(
+        jw_dynbuf_t    *dest_bufp,
+        int             delim_ch
+    ) noexcept override {
+        return _sbuf_rdtxt::_jw_c_dynbuf_getline(m_sbufp, dest_bufp, delim_ch);
     }
 };
 

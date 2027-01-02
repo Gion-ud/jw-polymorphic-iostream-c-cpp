@@ -4,13 +4,15 @@
 #include <jw/array.h>
 #include <jwstrm/fstream.h>
 #include <jwcxx/buffer.hxx>
+#include <jw/buffer.h>
 
 namespace jwstrm {
 
 struct CInputFileStreamImpl final : 
     public IObjectBase,
     public IInputStream,
-    public ITextInputStream
+    public ITextInputStream,
+    public ITextCGetline
 {
     jw_char        *m_bufp      = nullptr;
     jw_size_t       m_bufpos    = 0UL;
@@ -64,6 +66,9 @@ struct CInputFileStreamImpl final :
         
         else if (type == _JWSTRM_TYPEID_NAME(ITextInputStream))
             *out_vobj_pp = static_cast<ITextInputStream*>(this);
+
+        else if (type == _JWSTRM_TYPEID_NAME(ITextCGetline))
+            *out_vobj_pp = static_cast<ITextCGetline*>(this);
 
         else
             return JWSTRM_ENOTSUP;
@@ -259,6 +264,59 @@ struct CInputFileStreamImpl final :
 
                 memcpy(
                     dest_bufp->data() + _nread_total,
+                    m_bufp + m_bufpos,
+                    _navail
+                );
+
+                _nread_total += _navail;
+                m_bufpos += _navail;
+            }
+        }
+
+        return (int)_nread_total;
+    }
+
+    // ITextCGetline
+    int getline(
+        jw_dynbuf_t    *dest_bufp,
+        int             delim_ch
+    ) noexcept override {
+        if (!dest_bufp) return -JWSTRM_EINVAL;
+        dest_bufp->buf_length = 0UL;
+
+        jw_size_t _nread_total = 0UL;
+        while (true) {
+            if (m_bufpos == m_buflen) {
+                if (this->_fill() < 0) return -JWSTRM_EIO;
+                if (!m_buflen) break;
+            }
+
+            jw_size_t _navail = m_buflen - m_bufpos;
+            auto *_delim_p =
+                (jw_char *)memchr(m_bufp + m_bufpos, delim_ch, _navail);
+
+            if (_delim_p) {
+                jw_uoff_t _delim_off = (jw_uoff_t)(_delim_p - (m_bufp + m_bufpos));
+                jw_size_t _ncopy = _delim_off + 1;
+        
+                if (jw_dynbuf_truncate(dest_bufp, _nread_total + _ncopy))
+                    return -JWSTRM_ENOMEM;
+
+                memcpy(
+                    dest_bufp->buf_data + _nread_total,
+                    m_bufp + m_bufpos,
+                    _ncopy
+                );
+
+                _nread_total += _ncopy;
+                m_bufpos += _ncopy;
+                break;
+            } else {
+                if (jw_dynbuf_truncate(dest_bufp, _nread_total + _navail))
+                    return -JWSTRM_ENOMEM;
+
+                memcpy(
+                    dest_bufp->buf_data + _nread_total,
                     m_bufp + m_bufpos,
                     _navail
                 );

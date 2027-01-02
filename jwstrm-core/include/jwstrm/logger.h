@@ -22,7 +22,7 @@
 #define jw_logger_logfmt(fmt, ...) \
     do {\
         jwstrm_flush(jwstrm_stdout); \
-        jwstrm_printf(jwstrm_stderr, JwLocFmt fmt "\n", JwLocArgs,## __VA_ARGS__); \
+        jwstrm_strm_printf(jwstrm_txtcerr, JwLocFmt fmt "\n", JwLocArgs,## __VA_ARGS__); \
         jwstrm_flush(jwstrm_stderr); \
     } while(0)
 #endif

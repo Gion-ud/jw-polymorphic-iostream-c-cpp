@@ -110,8 +110,8 @@ int _jw_c_dynbuf_getline(
 
     if (jw_dynbuf_truncate(dest_bufp, _nread + 1)) return -JWSTRM_ENOMEM;
     jw_dynbuf_truncate(dest_bufp, _nread);
-    memcpy(dest_bufp->b_data, sbufp->rpos(), _nread);
-    dest_bufp->b_data[_nread] = '\0';
+    memcpy(dest_bufp->buf_data, sbufp->rpos(), _nread);
+    dest_bufp->buf_data[_nread] = '\0';
 
     sbufp->_get_storage()->sb_rpos_p += _nread;
     if (sbufp->rpos() < sbufp->rend())
